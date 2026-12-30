@@ -45,6 +45,19 @@ the blocks where value came in. So the endpoint must serve **archive state** and
   `bsc-rpc.publicnode.com`) and `mainnet.base.org` each refused or rate-limited
   `debug_traceBlockByNumber`, and publicnode refused archive state.
 
+Base [removed `debug`](https://status.base.org/incidents/jrs0dpj60tqz)
+from `mainnet.base.org` on 2026-10-08.
+The [Chain.Love](https://base.chain.love/toolbox/apis) directory lists the history each Base RPC
+plan advertises. Even for an `Archive` plan, run both checks below on a block with
+transactions near the start of your backfill.
+
+- On `NUTHATCH_RPC_8453`, read the account's balance and nonce with `eth_getBalance` and
+  `eth_getTransactionCount`. Pass the block number in hex to both.
+- On `NUTHATCH_TRACE_RPC_8453` (by default the same endpoint), call `debug_traceBlockByNumber`
+  with the same hex block number and `{"tracer":"callTracer"}`. On the first endpoint call
+  `eth_getBlockByNumber` with the block number and `true`. Expect one trace per transaction,
+  in block order.
+
 A chain with no RPC from either its environment variable or its `rpc_urls` stops the runtime at
 start, by name.
 
